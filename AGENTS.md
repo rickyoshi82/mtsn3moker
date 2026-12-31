@@ -170,3 +170,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Do NOT delete tests without approval.
 
 </laravel-boost-guidelines>
+
+=== git workflow rules ===
+
+# Git Workflow
+
+- Never commit new feature work directly to `main`. For every new feature, create a new branch from `main` first (e.g. `git switch -c fitur/nama-fitur`), then commit the changes there. Use prefix `fitur/` for features and `fix/` for bug fixes.
+- After work is complete: run tests (`php artisan test --compact ...`) and `vendor/bin/pint --dirty --format agent`, commit on the feature branch, then push it (`git push -u origin <branch>`).
+- Do not push to `main` until the user asks to merge the feature branch, or merge it after the feature is confirmed done.
+- Never commit `.env`, `node_modules`, `vendor`, or `public/build` (already covered by `.gitignore`).
+- Use clear commit messages, e.g. `feat: tambah fitur pendaftaran PPDB`, `fix: perbaiki validasi form`.
