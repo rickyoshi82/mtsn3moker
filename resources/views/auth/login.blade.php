@@ -46,4 +46,10 @@
             </x-primary-button>
         </div>
     </form>
+
+    <div class="mt-6 text-center">
+        <a href="{{ route('home') }}" class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+            Kembali ke Home
+        </a>
+    </div>
 </x-guest-layout>

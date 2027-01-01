@@ -8,6 +8,15 @@ test('login screen can be rendered', function () {
     $response->assertStatus(200);
 });
 
+test('login screen menampilkan tautan bergaris bawah kembali ke home', function () {
+    $response = $this->get('/login');
+
+    $response->assertStatus(200)
+        ->assertSee('Kembali ke Home')
+        ->assertSee('underline', false)
+        ->assertSee('href="'.route('home').'"', false);
+});
+
 test('users can authenticate using the login screen', function () {
     $user = User::factory()->create();
 
