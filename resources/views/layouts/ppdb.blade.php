@@ -22,7 +22,7 @@
             <a href="{{ route('ppdb.landing') }}" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none; min-width:0;">
                 <img src="{{ asset('images/logo-mtsn-3.png') }}" alt="Logo MTsN 3 Mojokerto" style="width:2.75rem; height:2.75rem; object-fit:contain;">
                 <span style="min-width:0;">
-                    <span style="display:block; font-size:0.9375rem; font-weight:700; color:var(--text-strong); line-height:1.2;">PPDB {{ config('app.name', 'CoreSys Matsanega') }}</span>
+                    <span style="display:block; font-size:0.9375rem; font-weight:700; color:var(--text-strong); line-height:1.2;">PPDB MTsN 3 Mojokerto</span>
                     <span style="display:block; font-size:0.75rem; color:var(--text-muted); margin-top:0.125rem;">Penerimaan Peserta Didik Baru</span>
                 </span>
             </a>

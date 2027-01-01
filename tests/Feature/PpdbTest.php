@@ -1345,6 +1345,8 @@ test('calon siswa yang belum terverifikasi tidak dapat mengerjakan tes', functio
 test('halaman publik PPDB dapat diakses tanpa login', function () {
     $this->get(route('ppdb.landing'))
         ->assertOk()
+        ->assertSee('PPDB MTsN 3 Mojokerto')
+        ->assertDontSee('PPDB CoreSys Matsanega')
         ->assertSee('Penerimaan Peserta Didik Baru');
 
     $this->get(route('ppdb.register'))
