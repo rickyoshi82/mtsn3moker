@@ -92,6 +92,49 @@ test('calon siswa dapat mendaftar PPDB secara mandiri dan langsung login', funct
     expect($registration->nomor_pendaftaran)->toStartWith('PPDB-');
 });
 
+test('usia pendaftar disimpan otomatis dari tanggal lahir saat mendaftar', function () {
+    $this->travelTo(Carbon::parse('2026-07-01 10:00:00'));
+
+    $this->post(route('ppdb.register.store'), [
+        'nama_lengkap' => 'Aisyah Putri',
+        'email' => 'aisyah@example.test',
+        'password' => 'Password123!',
+        'password_confirmation' => 'Password123!',
+        'jenis_kelamin' => 'P',
+        'tanggal_lahir' => '2012-08-15',
+        'agama' => 'Islam',
+        'no_hp' => '081234567891',
+        'asal_sekolah' => 'SD Negeri Mojokerto 1',
+    ])->assertRedirect(route('calon-siswa.dashboard'));
+
+    $registration = PpdbRegistration::query()->where('nama_lengkap', 'Aisyah Putri')->firstOrFail();
+
+    expect($registration->usia)->toBe(13);
+});
+
+test('usia pendaftar diperbarui saat data tanggal lahir diperbaiki', function () {
+    $this->travelTo(Carbon::parse('2026-07-01 10:00:00'));
+
+    $registration = PpdbRegistration::factory()->create([
+        'status' => 'ditolak',
+        'tanggal_lahir' => '2012-08-15',
+        'usia' => 13,
+    ]);
+
+    $this->actingAs($registration->user)
+        ->put(route('calon-siswa.registration.update'), [
+            'email' => $registration->user->email,
+            'nama_lengkap' => $registration->nama_lengkap,
+            'jenis_kelamin' => $registration->jenis_kelamin,
+            'tanggal_lahir' => '2012-05-10',
+            'agama' => $registration->agama,
+            'no_hp' => $registration->no_hp,
+            'asal_sekolah' => $registration->asal_sekolah,
+        ])->assertRedirect(route('calon-siswa.dashboard'));
+
+    expect($registration->fresh()->usia)->toBe(14);
+});
+
 test('calon siswa dapat membuka dashboard portal PPDB', function () {
     $registration = PpdbRegistration::factory()->create();
 

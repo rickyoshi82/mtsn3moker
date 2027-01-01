@@ -198,6 +198,10 @@
                                 @error('tanggal_lahir')<p style="{{ $formError }}">{{ $message }}</p>@enderror
                             </div>
                             <div style="{{ $formRow }}">
+                                <label for="usia" class="form-label" style="{{ $formLabel }}">Usia :</label>
+                                <input id="usia" name="usia" type="text" class="form-input" style="{{ $formInput }} background:var(--surface-muted); cursor:not-allowed;" value="{{ $registration->usia !== null ? $registration->usia.' tahun' : '' }}" placeholder="Otomatis dari tanggal lahir" disabled>
+                            </div>
+                            <div style="{{ $formRow }}">
                                 <label for="agama" class="form-label" style="{{ $formLabel }}">Agama <span style="color:red;">*</span> :</label>
                                 <input id="agama" name="agama" type="text" class="form-input" style="{{ $formInput }}" value="{{ old('agama', $registration->agama) }}" required>
                                 @error('agama')<p style="{{ $formError }}">{{ $message }}</p>@enderror
@@ -416,4 +420,41 @@
             @endpush
         @endif
     </div>
+
+    @push('scripts')
+    <script>
+        const tanggalLahirInput = document.getElementById('tanggal_lahir');
+        const usiaInput = document.getElementById('usia');
+
+        function hitungUsia(tanggalLahir) {
+            if (! tanggalLahir) {
+                return '';
+            }
+
+            const lahir = new Date(`${tanggalLahir}T00:00:00`);
+            if (Number.isNaN(lahir.getTime())) {
+                return '';
+            }
+
+            const hariIni = new Date();
+            let usia = hariIni.getFullYear() - lahir.getFullYear();
+            const belumUlangTahun = hariIni.getMonth() < lahir.getMonth()
+                || (hariIni.getMonth() === lahir.getMonth() && hariIni.getDate() < lahir.getDate());
+
+            if (belumUlangTahun) {
+                usia--;
+            }
+
+            return usia >= 0 ? `${usia} tahun` : '';
+        }
+
+        function perbaruiUsia() {
+            usiaInput.value = hitungUsia(tanggalLahirInput.value);
+        }
+
+        tanggalLahirInput?.addEventListener('input', perbaruiUsia);
+        tanggalLahirInput?.addEventListener('change', perbaruiUsia);
+        perbaruiUsia();
+    </script>
+    @endpush
 </x-app-layout>

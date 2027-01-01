@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\PpdbKelulusanService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -83,6 +84,9 @@ class RegistrationController extends Controller
                 'jenis_kelamin' => $data['jenis_kelamin'],
                 'tempat_lahir' => $data['tempat_lahir'] ?? null,
                 'tanggal_lahir' => $data['tanggal_lahir'] ?? null,
+                'usia' => PpdbRegistration::hitungUsia(
+                    isset($data['tanggal_lahir']) ? Carbon::parse($data['tanggal_lahir']) : null,
+                ),
                 'agama' => $data['agama'],
                 'alamat' => $data['alamat'] ?? null,
                 'no_hp' => $data['no_hp'],

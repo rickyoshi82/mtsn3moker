@@ -10,6 +10,7 @@ use App\Models\LandingPage;
 use App\Models\PpdbRegistration;
 use App\Services\PpdbKelulusanService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class DaftarUlangController extends Controller
@@ -67,8 +68,13 @@ class DaftarUlangController extends Controller
                 ->with('error', 'Anda sudah melakukan daftar ulang.');
         }
 
+        $data = $request->safe()->except(['foto', 'kk', 'akta_lahir', 'ktp_ortu']);
+
         $registration->update([
-            ...$request->safe()->except(['foto', 'kk', 'akta_lahir', 'ktp_ortu']),
+            ...$data,
+            'usia' => PpdbRegistration::hitungUsia(
+                isset($data['tanggal_lahir']) ? Carbon::parse($data['tanggal_lahir']) : null,
+            ),
             'foto_path' => $request->file('foto')?->store('ppdb/foto', 'public') ?? $registration->foto_path,
             'kk_path' => $request->file('kk')?->store('ppdb/dokumen', 'public') ?? $registration->kk_path,
             'akta_lahir_path' => $request->file('akta_lahir')?->store('ppdb/dokumen', 'public') ?? $registration->akta_lahir_path,

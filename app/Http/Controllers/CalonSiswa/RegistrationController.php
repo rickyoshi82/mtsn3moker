@@ -5,8 +5,10 @@ namespace App\Http\Controllers\CalonSiswa;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Ppdb\UpdateRegistrationRequest;
 use App\Models\AuditLog;
+use App\Models\PpdbRegistration;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -57,6 +59,9 @@ class RegistrationController extends Controller
                 'jenis_kelamin' => $data['jenis_kelamin'],
                 'tempat_lahir' => $data['tempat_lahir'] ?? null,
                 'tanggal_lahir' => $data['tanggal_lahir'] ?? null,
+                'usia' => PpdbRegistration::hitungUsia(
+                    isset($data['tanggal_lahir']) ? Carbon::parse($data['tanggal_lahir']) : null,
+                ),
                 'agama' => $data['agama'],
                 'alamat' => $data['alamat'] ?? null,
                 'no_hp' => $data['no_hp'],
