@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Database\Factories\PpdbRegistrationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\Storage;
     'jenis_kelamin',
     'tempat_lahir',
     'tanggal_lahir',
+    'usia',
     'agama',
     'alamat',
     'no_hp',
@@ -84,6 +86,7 @@ class PpdbRegistration extends Model
     {
         return [
             'tanggal_lahir' => 'date',
+            'usia' => 'integer',
             'verified_at' => 'datetime',
             'peringkat_kelulusan' => 'integer',
             'nilai_akumulasi' => 'float',
@@ -92,6 +95,18 @@ class PpdbRegistration extends Model
             'kelulusan_diverifikasi_at' => 'datetime',
             'kelulusan_ditolak_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Hitung usia (tahun penuh) berdasarkan tanggal lahir.
+     */
+    public static function hitungUsia(?CarbonInterface $tanggalLahir): ?int
+    {
+        if ($tanggalLahir === null) {
+            return null;
+        }
+
+        return max(0, (int) $tanggalLahir->diffInYears(now()));
     }
 
     /**

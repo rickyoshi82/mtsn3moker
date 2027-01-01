@@ -89,6 +89,7 @@
                         'NIK' => $registration->nik ?: '-',
                         'Jenis Kelamin' => $registration->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan',
                         'Tempat, Tanggal Lahir' => trim(($registration->tempat_lahir ?: '-').', '.($registration->tanggal_lahir?->translatedFormat('d F Y') ?: '-')),
+                        'Usia' => $registration->usia !== null ? $registration->usia.' tahun' : '-',
                         'Agama' => $registration->agama,
                         'Asal Sekolah' => $registration->asal_sekolah,
                         'Email Akun' => $registration->user?->email ?? '-',
