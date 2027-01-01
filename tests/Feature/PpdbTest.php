@@ -1352,6 +1352,17 @@ test('halaman publik PPDB dapat diakses tanpa login', function () {
         ->assertSee('Formulir Pendaftaran Calon Siswa');
 });
 
+test('formulir pendaftaran menampilkan input usia yang disabled dan terhitung dari tanggal lahir', function () {
+    $response = $this->get(route('ppdb.register'));
+
+    $response->assertOk()
+        ->assertSee('id="usia"', false)
+        ->assertSee('name="usia"', false)
+        ->assertSee('disabled', false)
+        ->assertSee('hitungUsia', false)
+        ->assertSee("getElementById('tanggal_lahir')", false);
+});
+
 test('halaman publik PPDB menampilkan perangkingan live score akumulasi nilai', function () {
     $examPertama = buatPaketTesTerbit();
     $examKedua = PpdbExam::factory()->terbit()->create();

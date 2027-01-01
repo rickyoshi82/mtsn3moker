@@ -94,15 +94,21 @@
                                 </select>
                                 @error('agama')<p style="font-size:0.75rem; color:var(--danger-fg); margin-top:0.25rem;">{{ $message }}</p>@enderror
                             </div>
-                            <div>
-                                <label for="tempat_lahir" class="form-label">Tempat Lahir</label>
-                                <input id="tempat_lahir" name="tempat_lahir" type="text" class="form-input" value="{{ old('tempat_lahir') }}">
-                                @error('tempat_lahir')<p style="font-size:0.75rem; color:var(--danger-fg); margin-top:0.25rem;">{{ $message }}</p>@enderror
-                            </div>
-                            <div>
-                                <label for="tanggal_lahir" class="form-label">Tanggal Lahir</label>
-                                <input id="tanggal_lahir" name="tanggal_lahir" type="date" class="form-input" value="{{ old('tanggal_lahir') }}">
-                                @error('tanggal_lahir')<p style="font-size:0.75rem; color:var(--danger-fg); margin-top:0.25rem;">{{ $message }}</p>@enderror
+                            <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="tempat_lahir" class="form-label">Tempat Lahir</label>
+                                    <input id="tempat_lahir" name="tempat_lahir" type="text" class="form-input" value="{{ old('tempat_lahir') }}">
+                                    @error('tempat_lahir')<p style="font-size:0.75rem; color:var(--danger-fg); margin-top:0.25rem;">{{ $message }}</p>@enderror
+                                </div>
+                                <div>
+                                    <label for="tanggal_lahir" class="form-label">Tanggal Lahir</label>
+                                    <input id="tanggal_lahir" name="tanggal_lahir" type="date" class="form-input" value="{{ old('tanggal_lahir') }}">
+                                    @error('tanggal_lahir')<p style="font-size:0.75rem; color:var(--danger-fg); margin-top:0.25rem;">{{ $message }}</p>@enderror
+                                </div>
+                                <div>
+                                    <label for="usia" class="form-label">Usia</label>
+                                    <input id="usia" name="usia" type="text" class="form-input" value="" placeholder="Otomatis dari tanggal lahir" disabled style="background:var(--surface-muted); cursor:not-allowed;">
+                                </div>
                             </div>
                             <div class="md:col-span-2">
                                 <label for="asal_sekolah" class="form-label">Asal Sekolah <span style="color:red;">*</span></label>
@@ -167,4 +173,41 @@
             </div>
         </form>
     </div>
+
+    @push('scripts')
+    <script>
+        const tanggalLahirInput = document.getElementById('tanggal_lahir');
+        const usiaInput = document.getElementById('usia');
+
+        function hitungUsia(tanggalLahir) {
+            if (! tanggalLahir) {
+                return '';
+            }
+
+            const lahir = new Date(`${tanggalLahir}T00:00:00`);
+            if (Number.isNaN(lahir.getTime())) {
+                return '';
+            }
+
+            const hariIni = new Date();
+            let usia = hariIni.getFullYear() - lahir.getFullYear();
+            const belumUlangTahun = hariIni.getMonth() < lahir.getMonth()
+                || (hariIni.getMonth() === lahir.getMonth() && hariIni.getDate() < lahir.getDate());
+
+            if (belumUlangTahun) {
+                usia--;
+            }
+
+            return usia >= 0 ? `${usia} tahun` : '';
+        }
+
+        function perbaruiUsia() {
+            usiaInput.value = hitungUsia(tanggalLahirInput.value);
+        }
+
+        tanggalLahirInput.addEventListener('input', perbaruiUsia);
+        tanggalLahirInput.addEventListener('change', perbaruiUsia);
+        perbaruiUsia();
+    </script>
+    @endpush
 </x-ppdb-layout>
